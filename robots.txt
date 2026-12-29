@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://stonebridge4business-lgtm.github.io/guzuri-rescue-privacy/sitemap.xml
