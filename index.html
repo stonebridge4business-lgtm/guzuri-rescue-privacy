@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>ぐずりレスキュー｜病院の待合室・ごはん待ち・移動中にすぐ遊べる0〜4歳向け知育アプリ</title>
-  <meta name="description" content="病院の待合室や外食のごはん待ち、新幹線のトンネル内でも、音なし・広告なし・電波なしですぐ遊べる0歳〜4歳向け感覚おもちゃアプリ『ぐずりレスキュー』公式ページ。この画面でおためし試遊もできます。">
+  <meta name="description" content="病院の待合室や外食のごはん待ち、新幹線のトンネル内でも、音なし・広告なし・電波なしですぐ遊べる0歳〜4歳向け感覚おもちゃアプリ『ぐずりレスキュー』公式ページ。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ぐずりレスキュー｜病院の待合室・ごはん待ち・移動中に使える無料おもちゃアプリ">
   <meta property="og:description" content="開いた瞬間にあそびが始まり、音なし・広告なし・機内モードでも動く0〜4歳向け感覚トイ。わんちゃんが眠るおやすみタイマーつき。">
@@ -148,71 +148,12 @@
       cursor: pointer;
     }
 
-    /* 2. Interactive 3-Mode Silent Toy Preview */
+    /* 2. Content Section Cards */
     .section-card {
       margin-top: 18px;
       background: var(--paper);
       border-radius: 28px;
       padding: 20px 18px 22px;
-    }
-    .sec-head {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 9px;
-      margin-bottom: 12px;
-    }
-    .sec-label {
-      font-size: 0.96rem;
-      font-weight: 900;
-      text-align: center;
-    }
-    .tabs {
-      display: inline-flex;
-      justify-content: center;
-      gap: 8px;
-    }
-    .tab-btn {
-      border: none;
-      background: var(--ivory);
-      color: var(--muted);
-      font-weight: 800;
-      font-size: 0.82rem;
-      white-space: nowrap;
-      padding: 7px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: var(--blue);
-      color: #FFFFFF;
-    }
-    .tab-btn.night-active {
-      background: var(--night);
-      color: #FFFFFF;
-    }
-    .canvas-wrap {
-      width: 100%;
-      max-width: 360px;
-      margin: 0 auto;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 2px solid var(--line);
-      background: #FFFFFF;
-    }
-    #tryCanvas {
-      display: block;
-      width: 100%;
-      height: auto;
-      touch-action: none;
-      cursor: pointer;
-    }
-    .demo-caption {
-      text-align: center;
-      font-size: 0.83rem;
-      color: var(--muted);
-      margin-top: 10px;
-      font-weight: 700;
     }
 
     /* 3. Horizontal Real Gameplay Screen Strip */
@@ -470,29 +411,13 @@
 
       <div id="iosNotice" class="ios-box">
         <strong>iPhone・iPadでご覧の方へ</strong><br>
-        現在アプリ本体はAndroid（Google Play）で配信中です。iPhoneの方も<strong>すぐ下の画面をタップすると、このまま音なしでおためし遊べます</strong>。
+        現在 Android（Google Play）で配信中です。ご家族の Android スマホやタブレットでお使いの場合は、下のボタンからストアURLをコピーして送れます。
         <br>
         <button type="button" id="copyUrlBtn" class="copy-btn">家族のAndroid・タブレット用にURLをコピー</button>
       </div>
     </section>
 
-    <!-- 2. Live 3-Mode Silent Preview -->
-    <section class="section-card" aria-label="その場でおためし試遊">
-      <div class="sec-head">
-        <span class="sec-label">指でタップしておためし（音は鳴りません）</span>
-        <div class="tabs">
-          <button type="button" id="tabTrain" class="tab-btn active">でんしゃ</button>
-          <button type="button" id="tabBear" class="tab-btn">ぱくぱく</button>
-          <button type="button" id="tabSleep" class="tab-btn">おやすみ</button>
-        </div>
-      </div>
-      <div class="canvas-wrap">
-        <canvas id="tryCanvas" width="520" height="520"></canvas>
-      </div>
-      <p id="demoCaption" class="demo-caption">どこを触っても踏切がおりて新幹線が走ります</p>
-    </section>
-
-    <!-- 3. Real v2.1.1 App Screens -->
+    <!-- 2. Real v2.1.1 App Screens -->
     <section class="section-card">
       <h2 class="sec-heading">開いてすぐ始まり、おしまいまで穏やか</h2>
       <p class="sec-sub">最新のアプリ画面（横にスワイプして見られます）</p>
@@ -681,184 +606,6 @@
         if (r.bottom < 0) sticky.classList.add('visible');
         else sticky.classList.remove('visible');
       }, { passive: true });
-
-      // 3-Mode Pure-Space v2.1.1 Silent Interactive Demo (Train / Pure-White Bear / Wordless Sleeping Muku)
-      var c = document.getElementById('tryCanvas');
-      var ctx = c.getContext('2d');
-      var capEl = document.getElementById('demoCaption');
-      var mode = 'train';
-      var gateClosed = true, gateAngle = -1.2, trainX = 540, trainRunning = true, blinkT = 0;
-      var eatT = 0, foods = [
-        { x: 130, y: 425, kind: 'circle', col: '#F6BC43', fly: 0 },
-        { x: 260, y: 425, kind: 'square', col: '#1462D0', fly: 0 },
-        { x: 390, y: 425, kind: 'tri',    col: '#ED502C', fly: 0 }
-      ];
-      var sleepT = 0, earTwitch = 0;
-
-      function setTab(nextMode) {
-        mode = nextMode;
-        document.getElementById('tabTrain').className = 'tab-btn' + (mode === 'train' ? ' active' : '');
-        document.getElementById('tabBear').className = 'tab-btn' + (mode === 'bear' ? ' active' : '');
-        document.getElementById('tabSleep').className = 'tab-btn' + (mode === 'sleep' ? ' night-active' : '');
-        if (mode === 'train') {
-          gateClosed = true; trainRunning = true; trainX = 540;
-          capEl.textContent = 'どこを触っても踏切がおりて新幹線が走ります（消音中）';
-        } else if (mode === 'bear') {
-          capEl.textContent = '丸・四角・三角をタップするとクマがぱくぱく食べます';
-        } else {
-          capEl.textContent = '時間になるとムクが眠り、触ると耳だけぴくっと動きます';
-        }
-      }
-      document.getElementById('tabTrain').addEventListener('click', function () { setTab('train'); });
-      document.getElementById('tabBear').addEventListener('click', function () { setTab('bear'); });
-      document.getElementById('tabSleep').addEventListener('click', function () { setTab('sleep'); });
-
-      function onTap(clientX, clientY) {
-        if (mode === 'train') {
-          if (!gateClosed) { gateClosed = true; trainRunning = true; trainX = 540; }
-          else { trainX -= 48; }
-        } else if (mode === 'bear') {
-          var r = c.getBoundingClientRect();
-          var x = (clientX - r.left) * (520 / r.width);
-          var y = (clientY - r.top) * (520 / r.height);
-          var best = 0, bestD = 9999;
-          for (var i = 0; i < foods.length; i++) {
-            var d = Math.hypot(x - foods[i].x, y - foods[i].y);
-            if (d < bestD) { bestD = d; best = i; }
-          }
-          if (foods[best].fly === 0) foods[best].fly = 0.02;
-        } else {
-          earTwitch = 1.0;
-        }
-      }
-      c.addEventListener('mousedown', function (e) { onTap(e.clientX, e.clientY); });
-      c.addEventListener('touchstart', function (e) {
-        if (e.cancelable) e.preventDefault();
-        for (var i = 0; i < e.changedTouches.length; i++) onTap(e.changedTouches[i].clientX, e.changedTouches[i].clientY);
-      }, { passive: false });
-
-      function loop() {
-        if (mode === 'train') {
-          ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, 520, 520);
-          blinkT += 0.08;
-          gateAngle += ((gateClosed ? 0 : -1.2) - gateAngle) * 0.14;
-          if (trainRunning) {
-            trainX -= 6.5;
-            if (trainX < -540) { trainRunning = false; gateClosed = false; }
-          }
-          ctx.fillStyle = '#69B84C'; ctx.fillRect(0, 404, 520, 116);
-          ctx.fillStyle = '#040405'; ctx.fillRect(0, 378, 520, 7); ctx.fillRect(0, 396, 520, 7);
-
-          if (trainRunning) {
-            var ty = 304;
-            ctx.fillStyle = '#1462D0';
-            ctx.beginPath();
-            ctx.moveTo(trainX, ty + 74); ctx.lineTo(trainX + 80, ty); ctx.lineTo(trainX + 235, ty); ctx.lineTo(trainX + 235, ty + 74);
-            ctx.closePath(); ctx.fill();
-            ctx.fillStyle = '#26AEE6'; ctx.fillRect(trainX + 14, ty + 54, 221, 11);
-            ctx.fillStyle = '#FFFFFF'; ctx.fillRect(trainX + 96, ty + 16, 44, 24); ctx.fillRect(trainX + 158, ty + 16, 48, 24);
-            ctx.fillStyle = '#040405';
-            ctx.beginPath(); ctx.arc(trainX + 64, ty + 74, 11, 0, Math.PI * 2); ctx.arc(trainX + 184, ty + 74, 11, 0, Math.PI * 2); ctx.fill();
-
-            var c2 = trainX + 248;
-            ctx.fillStyle = '#040405'; ctx.fillRect(trainX + 235, ty + 48, 13, 8);
-            ctx.fillStyle = '#1462D0'; ctx.fillRect(c2, ty, 210, 74);
-            ctx.fillStyle = '#26AEE6'; ctx.fillRect(c2, ty + 54, 210, 11);
-            ctx.fillStyle = '#FFFFFF';
-            for (var w = 0; w < 3; w++) ctx.fillRect(c2 + 22 + w * 60, ty + 16, 42, 24);
-            ctx.fillStyle = '#040405';
-            ctx.beginPath(); ctx.arc(c2 + 44, ty + 74, 11, 0, Math.PI * 2); ctx.arc(c2 + 166, ty + 74, 11, 0, Math.PI * 2); ctx.fill();
-          }
-
-          ctx.fillStyle = '#040405'; ctx.fillRect(76, 170, 16, 234);
-          ctx.fillRect(46, 222, 76, 32);
-          var lOn = gateClosed && (Math.floor(blinkT) % 2 === 0);
-          ctx.fillStyle = lOn ? '#ED502C' : '#3A2020'; ctx.beginPath(); ctx.arc(64, 238, 10, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = (gateClosed && !lOn) ? '#ED502C' : '#3A2020'; ctx.beginPath(); ctx.arc(104, 238, 10, 0, Math.PI * 2); ctx.fill();
-
-          var gx = 148, gy = 338;
-          ctx.fillStyle = '#040405'; ctx.fillRect(gx - 10, gy, 20, 66);
-          ctx.save(); ctx.translate(gx, gy); ctx.rotate(gateAngle);
-          for (var i = 0; i < 6; i++) {
-            ctx.fillStyle = (i % 2 === 0) ? '#F6BC43' : '#040405';
-            ctx.fillRect(i * 48, -7, 49, 14);
-          }
-          ctx.fillStyle = '#F6BC43'; ctx.beginPath(); ctx.arc(0, 0, 7, 0, Math.PI * 2); ctx.fill();
-          ctx.restore();
-        } else if (mode === 'bear') {
-          // Pure White Space v2.1.1 Yum-Yum Bear (zero gray tray!)
-          ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, 520, 520);
-          if (eatT > 0) eatT -= 0.05;
-          var sx = eatT > 0 ? 1 + Math.sin(eatT * 14) * 0.08 : 1;
-          var sy = eatT > 0 ? 1 - Math.sin(eatT * 14) * 0.08 : 1;
-
-          ctx.save(); ctx.translate(260, 205); ctx.scale(sx, sy);
-          ctx.fillStyle = '#09489F';
-          ctx.beginPath(); ctx.arc(-74, -80, 30, 0, Math.PI * 2); ctx.arc(74, -80, 30, 0, Math.PI * 2); ctx.fill();
-          ctx.fillRect(-102, 42, 204, 28);
-          ctx.beginPath(); ctx.arc(-102, 56, 14, 0, Math.PI * 2); ctx.arc(102, 56, 14, 0, Math.PI * 2); ctx.fill();
-          ctx.fillRect(-48, 102, 36, 40); ctx.fillRect(12, 102, 36, 40);
-          ctx.fillStyle = '#1462D0'; ctx.fillRect(-78, -80, 156, 128); ctx.fillRect(-50, 46, 100, 62);
-          ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(-36, -24, 21, 0, Math.PI * 2); ctx.arc(36, -24, 21, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#040405'; ctx.beginPath(); ctx.arc(-36, -24, 10.5, 0, Math.PI * 2); ctx.arc(36, -24, 10.5, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.ellipse(0, 18, 30, 19, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#040405'; ctx.beginPath(); ctx.ellipse(0, 8, 9, 5, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#ED502C'; ctx.beginPath(); ctx.arc(0, 20, eatT > 0 ? 15 : 7, 0, Math.PI); ctx.fill();
-          ctx.restore();
-
-          for (var j = 0; j < foods.length; j++) {
-            var f = foods[j];
-            var fx = f.x, fy = f.y;
-            if (f.fly > 0) {
-              f.fly += 0.08;
-              fx = f.x + (260 - f.x) * f.fly;
-              fy = f.y + (225 - f.y) * f.fly;
-              if (f.fly >= 1) { f.fly = 0; eatT = 1; continue; }
-            }
-            ctx.fillStyle = f.col;
-            if (f.kind === 'circle') { ctx.beginPath(); ctx.arc(fx, fy, 32, 0, Math.PI * 2); ctx.fill(); }
-            else if (f.kind === 'square') { ctx.fillRect(fx - 30, fy - 30, 60, 60); }
-            else { ctx.beginPath(); ctx.moveTo(fx, fy - 34); ctx.lineTo(fx + 34, fy + 28); ctx.lineTo(fx - 34, fy + 28); ctx.closePath(); ctx.fill(); }
-          }
-        } else {
-          // v2.1.1 Wordless Breathing Sleeping Muku
-          sleepT += 0.035;
-          if (earTwitch > 0) earTwitch = Math.max(0, earTwitch - 0.06);
-          ctx.fillStyle = '#0E2248'; ctx.fillRect(0, 0, 520, 520);
-          ctx.fillStyle = '#F6BC43'; ctx.beginPath(); ctx.arc(128, 110, 42, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#0E2248'; ctx.beginPath(); ctx.arc(146, 96, 36, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#1462D0'; ctx.beginPath(); ctx.ellipse(260, 500, 340, 155, 0, 0, Math.PI * 2); ctx.fill();
-
-          var breathe = 1 + Math.sin(sleepT) * 0.03;
-          var bubY = (sleepT * 22) % 48;
-          ctx.globalAlpha = Math.max(0, 0.78 - bubY / 62);
-          ctx.fillStyle = '#8ED1F2';
-          ctx.beginPath(); ctx.arc(356, 286 - bubY, 8, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.arc(378, 260 - bubY * 0.8, 5, 0, Math.PI * 2); ctx.fill();
-          ctx.globalAlpha = 1;
-
-          ctx.save();
-          ctx.translate(245, 342);
-          ctx.scale(breathe, 2 - breathe);
-          ctx.fillStyle = '#F6BC43'; ctx.beginPath(); ctx.ellipse(0, 0, 96, 54, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#ED502C'; ctx.beginPath(); ctx.arc(-92, -4, 17, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#F6BC43'; ctx.beginPath(); ctx.ellipse(72, 30, 27, 15, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.ellipse(50, -22, 60, 50, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.ellipse(94, -10, 23, 16, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#040405'; ctx.beginPath(); ctx.arc(105, -17, 7.2, 0, Math.PI * 2); ctx.fill();
-          ctx.fillRect(54, -26, 23, 5.5);
-          ctx.save();
-          ctx.translate(16, -28);
-          ctx.rotate(0.24 - Math.sin(earTwitch * Math.PI) * 0.36);
-          ctx.fillStyle = '#ED502C';
-          ctx.fillRect(-20, -17, 40, 34);
-          ctx.beginPath(); ctx.arc(0, -17, 20, 0, Math.PI * 2); ctx.arc(0, 17, 20, 0, Math.PI * 2); ctx.fill();
-          ctx.restore();
-          ctx.restore();
-        }
-        requestAnimationFrame(loop);
-      }
-      requestAnimationFrame(loop);
     })();
   </script>
 </body>
